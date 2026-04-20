@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sulaiman Abdullahi — Data Analyst & IM Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080C17;
+  --surface: #0E1525;
+  --card: #121A2E;
+  --border: rgba(0,212,170,0.12);
+  --teal: #00D4AA;
+  --teal2: #00B893;
+  --gold: #F5A623;
+  --text: #DCE8F0;
+  --muted: #6B7FA0;
+  --white: #F0F6FF;
+  --danger: #FF6B6B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+::selection{background:var(--teal);color:#000}
+
+/* ── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
+
+/* ── NAV ───────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,12,23,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--white);letter-spacing:-.02em}
+.nav-logo span{color:var(--teal)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;letter-spacing:.03em;transition:color .2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:#000;padding:.45rem 1.2rem;border-radius:4px;font-size:.8rem;font-weight:700;text-decoration:none;letter-spacing:.05em;text-transform:uppercase;transition:all .2s}
+.nav-cta:hover{background:var(--gold);transform:translateY(-1px)}
+
+/* ── HERO ──────────────────────────────────────────────── */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:0 5%;overflow:hidden}
+#canvas-bg{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);border-radius:50px;padding:.35rem 1rem;margin-bottom:2rem;font-size:.8rem;color:var(--teal);font-weight:500;letter-spacing:.04em}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;color:var(--white);margin-bottom:1rem}
+.hero-title .line2{color:var(--teal)}
+.hero-sub{font-size:1.15rem;color:var(--muted);margin-bottom:2.5rem;max-width:520px;font-weight:300;line-height:1.8}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--teal);color:#000;padding:.75rem 2rem;border-radius:5px;text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.03em;transition:all .25s}
+.btn-primary:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,212,170,.3)}
+.btn-secondary{border:1px solid var(--border);color:var(--text);padding:.75rem 2rem;border-radius:5px;text-decoration:none;font-weight:500;font-size:.9rem;transition:all .25s}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--teal);line-height:1}
+.stat-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem}
+.hero-scroll{position:absolute;bottom:2rem;right:5%;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ── SECTIONS ──────────────────────────────────────────── */
+section{padding:7rem 5%}
+.section-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:.75rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--white);letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
+.section-desc{color:var(--muted);max-width:540px;font-size:1rem;line-height:1.8}
+
+/* ── ABOUT ──────────────────────────────────────────────── */
+#about{background:var(--surface)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.2rem;font-size:.975rem}
+.about-text p strong{color:var(--teal);font-weight:600}
+.about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.tag{background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.15);color:var(--teal);padding:.3rem .85rem;border-radius:50px;font-size:.78rem;font-weight:500}
+.about-right{}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;position:relative;overflow:hidden;transition:all .3s}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.about-card:hover::before{transform:scaleX(1)}
+.about-card:hover{border-color:rgba(0,212,170,.3);transform:translateX(4px)}
+.card-icon{font-size:1.5rem;margin-bottom:.75rem}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:1rem;margin-bottom:.4rem}
+.card-text{color:var(--muted);font-size:.875rem;line-height:1.7}
+
+/* ── SKILLS ─────────────────────────────────────────────── */
+#skills{}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;margin-top:3.5rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .3s;cursor:default}
+.skill-card:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 12px 35px rgba(0,212,170,.1)}
+.skill-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,212,170,.1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.skill-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.95rem;margin-bottom:.5rem}
+.skill-items{color:var(--muted);font-size:.8rem;line-height:1.8}
+.skill-bar-wrap{margin-top:.75rem;background:rgba(255,255,255,.05);border-radius:50px;height:3px;overflow:hidden}
+.skill-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+
+/* ── EXPERIENCE ─────────────────────────────────────────── */
+#experience{background:var(--surface)}
+.timeline{position:relative;margin-top:3.5rem;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--teal),transparent)}
+.timeline-item{position:relative;padding-left:2.5rem;margin-bottom:2.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2rem;top:.4rem;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(0,212,170,.2)}
+.timeline-date{font-size:.78rem;color:var(--teal);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.timeline-role{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.timeline-org{font-size:.875rem;color:var(--gold);margin-bottom:.7rem;font-weight:500}
+.timeline-desc{color:var(--muted);font-size:.875rem;line-height:1.8}
+.timeline-desc li{margin-bottom:.3rem;list-style:none;padding-left:1rem;position:relative}
+.timeline-desc li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:.75rem}
+
+/* ── PROJECTS ───────────────────────────────────────────── */
+#projects{}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-top:3.5rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .35s;display:flex;flex-direction:column}
+.project-card:hover{border-color:rgba(0,212,170,.4);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.project-thumb{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:3.5rem}
+.thumb-1{background:linear-gradient(135deg,#0E2342,#1B4F72)}
+.thumb-2{background:linear-gradient(135deg,#0A2E1A,#1A5C38)}
+.thumb-3{background:linear-gradient(135deg,#2E0A1A,#5C1A38)}
+.thumb-4{background:linear-gradient(135deg,#1A1A0A,#4A4A10)}
+.thumb-5{background:linear-gradient(135deg,#0A1A2E,#1A3A5C)}
+.thumb-6{background:linear-gradient(135deg,#2E1A0A,#5C3A10)}
+.project-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,170,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,.05) 1px,transparent 1px);background-size:30px 30px}
+.project-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.project-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.badge{font-size:.7rem;padding:.2rem .65rem;border-radius:50px;font-weight:600;letter-spacing:.03em}
+.badge-teal{background:rgba(0,212,170,.1);color:var(--teal);border:1px solid rgba(0,212,170,.2)}
+.badge-gold{background:rgba(245,166,35,.1);color:var(--gold);border:1px solid rgba(245,166,35,.2)}
+.project-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.project-desc{color:var(--muted);font-size:.85rem;line-height:1.75;flex:1}
+.project-links{display:flex;gap:.75rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border)}
+.project-link{font-size:.78rem;color:var(--teal);text-decoration:none;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:.3rem;transition:color .2s}
+.project-link:hover{color:var(--gold)}
+
+/* ── CERTIFICATES ───────────────────────────────────────── */
+#certificates{background:var(--surface)}
+.cert-embed-wrap{margin-top:2rem;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--card)}
+.cert-embed-header{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem}
+.cert-embed-dot{width:10px;height:10px;border-radius:50%}
+.cert-embed-iframe{width:100%;height:600px;border:none;display:block}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all .3s}
+.cert-card:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,212,170,.08)}
+.cert-icon-wrap{width:48px;height:48px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:bold;color:#fff}
+.ci-1{background:linear-gradient(135deg,#0046ad,#0072ff)}
+.ci-2{background:linear-gradient(135deg,#3d9970,#27ae60)}
+.ci-3{background:linear-gradient(135deg,#c0392b,#e74c3c)}
+.ci-4{background:linear-gradient(135deg,#8e44ad,#9b59b6)}
+.ci-5{background:linear-gradient(135deg,#e67e22,#f39c12)}
+.ci-6{background:linear-gradient(135deg,#16a085,#1abc9c)}
+.ci-7{background:linear-gradient(135deg,#2c3e50,#34495e)}
+.cert-info{}
+.cert-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.3rem;line-height:1.4}
+.cert-issuer{font-size:.775rem;color:var(--teal);font-weight:600;margin-bottom:.25rem}
+.cert-type{font-size:.74rem;color:var(--muted)}
+
+/* ── CONTACT ────────────────────────────────────────────── */
+#contact{}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:4rem;align-items:start}
+.contact-info{}
+.contact-info p{color:var(--muted);font-size:.975rem;line-height:1.85;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:all .3s}
+.contact-item:hover{border-color:var(--teal);transform:translateX(4px)}
+.contact-item-icon{width:38px;height:38px;border-radius:8px;background:rgba(0,212,170,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-item-text{}
+.contact-item-label{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.1rem}
+.contact-item-value{font-size:.875rem;color:var(--text);font-weight:500}
+.contact-form-side{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem}
+.form-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:1.5rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.5rem;letter-spacing:.04em;text-transform:uppercase}
+.form-group input,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--teal)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;background:var(--teal);color:#000;border:none;padding:.85rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.04em;cursor:pointer;transition:all .25s}
+.form-submit:hover{background:var(--gold);transform:translateY(-2px)}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{color:var(--muted);font-size:.82rem}
+.footer-copy span{color:var(--teal)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.82rem;transition:color .2s}
+.footer-links a:hover{color:var(--teal)}
+
+/* ── REVEAL ANIMATIONS ──────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:900px){
+  .about-grid,.contact-wrap{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  section{padding:5rem 5%}
+  .hero-stats{flex-wrap:wrap}
+  .projects-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SA<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:sulaimanabdul694@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="canvas-bg"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Bauchi, Nigeria — Available for Remote & On-site Roles</div>
+    <h1 class="hero-title">Sulaiman<br/><span class="line2">Abdullahi</span></h1>
+    <p class="hero-sub">
+      <strong>Data Analyst · Information Management Officer · GIS Specialist · AEC Professional</strong><br/>
+      I turn complex field data into systems that work — dashboards, pipelines, and spatial tools that have reached over <strong>1,000,000 households</strong> across Nigeria.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">1M+</div><div class="stat-label">Records Managed</div></div>
+      <div><div class="stat-num">7+</div><div class="stat-label">Certifications</div></div>
+      <div><div class="stat-num">5</div><div class="stat-label">Major Programmes</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">▼ Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">Built in the Field.<br/>Driven by Data.</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I am a <strong>mission-driven Data Analyst and Information Management professional</strong> with over 8 years of experience designing data systems, automated validation pipelines, and geospatial tools that directly support public health and development programmes across northern Nigeria.</p>
+      <p>My most impactful work includes serving as <strong>Lead Data Validator/Analyst on the SARMAAN II national health survey</strong> (eHealth Africa / NIMR), where I engineered a KoboODK API-integrated, formula-powered Google Sheets dashboard that managed quality assurance for over <strong>1,000,000 household records</strong> and boosted team productivity by 80%.</p>
+      <p>I hold a <strong>B.Tech in Architecture (Second Class Upper, ATBU)</strong> — a discipline that trained me to think in systems, plan under constraint, and design for the person who will ultimately use the space. That same philosophy drives every data tool I build today.</p>
+      <p>I am fluent in <strong>English, Hausa, and Fulani</strong> — with deep contextual knowledge of the Nigerian north that makes me effective at every level from national stakeholder meetings to last-mile community engagement.</p>
+      <div class="about-tags">
+        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span>
+        <span class="tag">KoboToolbox</span><span class="tag">Power BI</span><span class="tag">Tableau</span>
+        <span class="tag">QGIS</span><span class="tag">ArcGIS</span><span class="tag">Google Sheets API</span>
+        <span class="tag">JavaScript</span><span class="tag">Advanced Excel</span><span class="tag">AutoCAD</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-card">
+        <div class="card-icon">🏥</div>
+        <div class="card-title">Public Health Data Systems</div>
+        <div class="card-text">Validated 1M+ household records across national mortality, AMR, Census, and coverage surveys. Trusted by NIMR, eHealth Africa, UNICEF, and Global Fund-funded programmes.</div>
+      </div>
+      <div class="about-card">
+        <div class="card-icon">🗺️</div>
+        <div class="card-title">Geospatial & Settlement Analysis</div>
+        <div class="card-text">QGIS and ArcGIS spatial analysis for healthcare microplanning, settlement geo-coordinate validation, and PHC location mapping across Nigeria's north.</div>
+      </div>
+      <div class="about-card">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Automation Engineering</div>
+        <div class="card-text">KoboODK API integrations, JavaScript data pipelines, automated Google Sheets dashboards with live filters and cards — systems that do the work so teams don't have to.</div>
+      </div>
+      <div class="about-card">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Architecture & AEC</div>
+        <div class="card-text">CAD/BIM design, sustainable construction supervision, AutoCAD, Revit, SketchUp, and climate-responsive vernacular design — including a complete adobe brick residence build.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Data Analysis</div>
+      <div class="skill-items">Python · SQL · R · Advanced Excel · Statistical Reporting</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="92" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Dashboards & BI</div>
+      <div class="skill-items">Power BI · Tableau · Google Looker Studio · Google Sheets Dashboards</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="90" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗺️</div>
+      <div class="skill-name">Geospatial / GIS</div>
+      <div class="skill-items">QGIS · ArcGIS · Google Earth Pro · Settlement & Health Microplanning</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="85" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Field Data Collection</div>
+      <div class="skill-items">KoboToolbox · ODK · DIGIT App · Kobo API Integration · Google Forms</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="95" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Automation & Dev</div>
+      <div class="skill-items">JavaScript · Google Apps Script · API Integration · Python Pipelines</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="82" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-name">AEC & Design</div>
+      <div class="skill-items">AutoCAD · Revit · SketchUp · Lumion · ArchiCAD · BIM · Rhino</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="88" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud & Platforms</div>
+      <div class="skill-items">AWS · Azure · GCP · GitHub · Google Workspace · AppSheet · Databricks</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="78" style="width:0%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Stakeholder & IM</div>
+      <div class="skill-items">MEL Frameworks · SOP Development · Capacity Building · Evidence Reporting</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="89" style="width:0%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="timeline reveal">
+
+    <div class="timeline-item">
+      <div class="timeline-date">Apr 2026 — Present</div>
+      <div class="timeline-role">Lead Data Validator & Analyst — SARMAAN II AMR Survey</div>
+      <div class="timeline-org">NIMR / eHealth Africa · Sokoto State</div>
+      <ul class="timeline-desc">
+        <li>Engineered KoboODK API-integrated Google Sheets dashboard with automated workload allocation for 8 validators across LGAs</li>
+        <li>Built real-time campaign monitoring with dynamic filter cards enabling stakeholder decision-making mid-survey</li>
+        <li>Pioneered formula-powered calculation architecture feeding a live QC dashboard from raw API data</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jan 2025 — Mar 2026</div>
+      <div class="timeline-role">IT & Information Systems Officer (Remote)</div>
+      <div class="timeline-org">AH Consult Ltd</div>
+      <ul class="timeline-desc">
+        <li>Built the AH Consult training website and Google AppSheet-based Learning Management System</li>
+        <li>Designed automated enrollment, screening workflows, and email notification systems for 50+ applicants</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">May 2025 — Feb 2026</div>
+      <div class="timeline-role">Data Validator Officer (Part-Time)</div>
+      <div class="timeline-org">eHealth Africa / NIMR — SARMAAN II National Health Survey</div>
+      <ul class="timeline-desc">
+        <li>Managed data quality for 1,000,000+ household submissions — Census, AMR, Coverage & Mortality rounds</li>
+        <li>Automated validation tracker (Kobo API + Google Sheets) boosted team productivity 80%; reduced errors 20%</li>
+        <li>Conducted QGIS geo-coordinate analysis for PHC health microplanning across northern states</li>
+        <li>Delivered evidence briefings at national Evidence-Review Meetings (ERMs)</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jun — Jul 2025</div>
+      <div class="timeline-role">Workshop Assistant (Contract)</div>
+      <div class="timeline-org">Malaria Consortium</div>
+      <ul class="timeline-desc">
+        <li>ICT and DIGIT App training for 32 Health Facilitators and 478 CDDs — 50% productivity improvement</li>
+        <li>Real-time dose inventory analytics and KoboCollect system support</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Feb 2017 — Dec 2025</div>
+      <div class="timeline-role">Data Analyst & IT Support Specialist</div>
+      <div class="timeline-org">Logic Brainware Ltd · Bauchi</div>
+      <ul class="timeline-desc">
+        <li>Engineered paperless NYSC PCM compliance workflow with automated Google Sheets dashboard</li>
+        <li>Financial data analysis for 250+ businesses; KYC data management for 5,000+ clients</li>
+        <li>99.9% network uptime; 2,000+ stakeholder digital onboarding records</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Dec 2019 — 2025</div>
+      <div class="timeline-role">Freelance Architect & Project Data Coordinator</div>
+      <div class="timeline-org">Assazaims Ltd</div>
+      <ul class="timeline-desc">
+        <li>Designed and supervised a complete climate-responsive 2-bedroom adobe brick residence in Toro, Bauchi</li>
+        <li>CAD/BIM workflows for residential, commercial, and public infrastructure projects</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <h2 class="section-title">Projects & Deliverables</h2>
+  <p class="section-desc">Live systems, deployed tools, and data products that have driven real programme outcomes.</p>
+
+  <div class="projects-grid reveal">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <div class="project-thumb thumb-1">
+        <div class="project-grid-lines"></div>
+        <span>📊</span>
+      </div>
+      <div class="project-body">
+        <div class="project-badges">
+          <span class="badge badge-teal">Live Dashboard</span>
+          <span class="badge badge-gold">Looker Studio</span>
+        </div>
+        <div class="project-name">SARMAAN II AMR Sokoto — Validation Dashboard</div>
+        <div class="project-desc">Real-time KoboODK API-integrated validation tracker with automated team allocation across 8 validators by LGA/community. Formula-powered calculation engine with live filter cards for programme managers.</div>
+        <div class="project-links">
+          <a href="https://datastudio.google.com/reporting/59f096c0-d367-4b86-ade9-ac5bf7f20a24/page/p_b9uspnqr2d" target="_blank" class="project-link">↗ Open Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card">
+      <div class="project-thumb thumb-2">
+        <div class="project-grid-lines"></div>
+        <span>🏢</span>
+      </div>
+      <div class="project-body">
+        <div class="project-badges">
+          <span class="badge badge-teal">Live Site</span>
+          <span class="badge badge-gold">HTML/CSS/JS</span>
+        </div>
+        <div class="project-name">AH Consult CAD Training Platform</div>
+        <div class="project-desc">Full professional website for AH Consult Ltd architectural training programmes. Features Kobo-integrated enrollment, examination records, and gallery sections. Built with custom responsive design.</div>
+        <div class="project-links">
+          <a href="https://ahconsultcadprograms.netlify.app/" target="_blank" class="project-link">↗ Visit Site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card">
+      <div class="project-thumb thumb-3">
+        <div class="project-grid-lines"></div>
+        <span>🏪</span>
+      </div>
+      <div class="project-body">
+        <div class="project-badges">
+          <span class="badge badge-teal">Live Dashboard</span>
+          <span class="badge badge-gold">Looker Studio</span>
+        </div>
+        <div class="project-name">Logic Brainware PCM Compliance Dashboard</div>
+        <div class="project-desc">Enterprise Google Sheets + Looker Studio dashboard replacing paper-based NYSC PCM checklists entirely. Automated compliance tracking with stakeholder reporting and real-time performance monitoring.</div>
+        <div class="project-links">
+          <a href="https://datastudio.google.com/reporting/d1b3297b-5ca9-4147-a76a-eda5b26828b4/page/ZLUsF" target="_blank" class="project-link">↗ Open Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card">
+      <div class="project-thumb thumb-4">
+        <div class="project-grid-lines"></div>
+        <span>🎓</span>
+      </div>
+      <div class="project-body">
+        <div class="project-badges">
+          <span class="badge badge-teal">App System</span>
+          <span class="badge badge-gold">Google AppSheet</span>
+        </div>
+        <div class="project-name">AH Consult Learning Management System</div>
+        <div class="project-desc">Interactive LMS built on Google AppSheet with advanced email automations, bot interactions, and participant tracking. Manages enrollment, progress, assessment records, and automated communications for 50+ participants.</div>
+        <div class="project-links">
+          <span class="project-link" style="cursor:default;opacity:.6">🔒 Internal System</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="project-card">
+      <div class="project-thumb thumb-5">
+        <div class="project-grid-lines"></div>
+        <span>💊</span>
+      </div>
+      <div class="project-body">
+        <div class="project-badges">
+          <span class="badge badge-teal">Health Analytics</span>
+          <span class="badge badge-gold">Python · KoboAPI</span>
+        </div>
+        <div class="project-name">SARMAAN II Data Quality Tracking System</div>
+        <div class="project-desc">End-to-end IM system covering Census, AMR, Coverage, and Mortality surveys for 1,000,000+ households. Python-based cleaning scripts, automated Kobo API pipeline, and advanced Excel QC tracker. 80% productivity improvement.</div>
+        <div class="project-links">
+          <span class="project-link" style="cursor:default;opacity:.6">🔒 Confidential Programme</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 6 — ATBU KoboCollect -->
+    <div class="project-card">
+      <div class="project-thumb thumb-6">
+        <div class="project-grid-lines"></div>
+        <span>📋</span>
+      </div>
+      <div class="project-body">
+        <div class="project-badges">
+          <span class="badge badge-teal">Digital System</span>
+          <span class="badge badge-gold">KoboToolbox</span>
+        </div>
+        <div class="project-name">ATBU Digital Event Management System</div>
+        <div class="project-desc">KoboCollect-based event management and digital photo album system for student activities at ATBU Bauchi. Replaced paper registration with structured digital data collection, attendance tracking, and automated record management.</div>
+        <div class="project-links">
+          <span class="project-link" style="cursor:default;opacity:.6">🔒 Institutional Project</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications & Training</h2>
+  <p class="section-desc">Professional credentials across data science, GIS, public health, and AI.</p>
+
+  <!-- Individual cert cards -->
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-1">HP</div>
+      <div class="cert-info">
+        <div class="cert-title">Data Science & Analytics</div>
+        <div class="cert-issuer">HP LIFE Programme</div>
+        <div class="cert-type">Data Science · Machine Learning · Analytics</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-2">ESRI</div>
+      <div class="cert-info">
+        <div class="cert-title">GIS for Climate Change</div>
+        <div class="cert-issuer">ESRI MOOC</div>
+        <div class="cert-type">Geospatial Analysis · Climate Data</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-3">G3</div>
+      <div class="cert-info">
+        <div class="cert-title">GIS for Microplanning in Health</div>
+        <div class="cert-issuer">GRID3</div>
+        <div class="cert-type">Health GIS · Settlement Analysis · PHC</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-4">WBG</div>
+      <div class="cert-info">
+        <div class="cert-title">Behavioral Science in Public Policy</div>
+        <div class="cert-issuer">World Bank Group Institute</div>
+        <div class="cert-type">Policy · Behavioral Economics · Public Health</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-5">ADB</div>
+      <div class="cert-info">
+        <div class="cert-title">AI for Social Impact</div>
+        <div class="cert-issuer">Asian Development Bank Institute</div>
+        <div class="cert-type">Artificial Intelligence · Development · Impact</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-6">eHA</div>
+      <div class="cert-info">
+        <div class="cert-title">SARMAAN II Mortality Survey Training</div>
+        <div class="cert-issuer">eHealth Africa / NIMR</div>
+        <div class="cert-type">Survey Methodology · Field QC · Data Validation</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap ci-7">HP</div>
+      <div class="cert-info">
+        <div class="cert-title">Critical Thinking in the AI Era</div>
+        <div class="cert-issuer">HP LIFE Programme</div>
+        <div class="cert-type">AI Literacy · Analytical Reasoning · Technology</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded certificate PDF viewer -->
+  <div class="cert-embed-wrap reveal" style="margin-top:3rem">
+    <div class="cert-embed-header">
+      <div class="cert-embed-dot" style="background:#FF5F57"></div>
+      <div class="cert-embed-dot" style="background:#FEBC2E"></div>
+      <div class="cert-embed-dot" style="background:#28C840"></div>
+      <span style="color:var(--muted);font-size:.8rem;margin-left:.5rem;letter-spacing:.05em;text-transform:uppercase">Certificate Portfolio — Full Document Viewer</span>
+    </div>
+    <iframe class="cert-embed-iframe"
+      src="https://drive.google.com/file/d/19oPFSGvbBtjwq8jnvyt2P95F3fwx8fe6/preview"
+      allow="autoplay"
+      title="Sulaiman Abdullahi Certificate Portfolio">
+    </iframe>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Work Together</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-wrap reveal">
+    <div class="contact-info">
+      <p>I am open to roles in <strong style="color:var(--teal)">Data Analytics, Information Management, GIS, Public Health Data, and Architectural Consulting</strong> — remote or field-based, across Nigeria and internationally.</p>
+      <p>Whether you are hiring for a programme, building a digital tool, or need an expert to clean and make sense of your data, I would love to connect.</p>
+      <div class="contact-links">
+        <a href="mailto:sulaimanabdul694@gmail.com" class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">sulaimanabdul694@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+2349066437140" class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Phone / WhatsApp</div>
+            <div class="contact-item-value">+234 906 643 7140</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/sulaiman-abdullahi-a2283a247/" target="_blank" class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">Sulaiman Abdullahi</div>
+          </div>
+        </a>
+        <a href="https://linktr.ee/sulaimanabdul694" target="_blank" class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Portfolio & Certificates</div>
+            <div class="contact-item-value">linktr.ee/sulaimanabdul694</div>
+          </div>
+        </a>
+        <a href="https://drive.google.com/drive/folders/1paLoqe9zHX_GJWR9s0SAYIQlk25jXQYr" target="_blank" class="contact-item">
+          <div class="contact-item-icon">📂</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Certificate Drive</div>
+            <div class="contact-item-value">Google Drive — Full Portfolio</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-side">
+      <div class="form-title">Send a Message</div>
+      <form onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Ahmed Bello" required/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Subject / Role</label>
+          <input type="text" placeholder="e.g. Data Analyst Opportunity"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about the opportunity or project..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 <span>Sulaiman Abdullahi</span> · Data Analyst & IM Professional · Bauchi, Nigeria</div>
+  <div class="footer-links">
+    <a href="mailto:sulaimanabdul694@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/sulaiman-abdullahi-a2283a247/" target="_blank">LinkedIn</a>
+    <a href="https://linktr.ee/sulaimanabdul694" target="_blank">Portfolio</a>
+  </div>
+</footer>
+
+<script>
+// ── CANVAS PARTICLE BACKGROUND ──────────────────────────────
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor(){this.reset()}
+  reset(){
+    this.x = Math.random()*W;
+    this.y = Math.random()*H;
+    this.r = Math.random()*1.5+0.3;
+    this.vx = (Math.random()-.5)*.3;
+    this.vy = (Math.random()-.5)*.3;
+    this.alpha = Math.random()*.5+.1;
+    this.color = Math.random()>.7 ? '#F5A623' : '#00D4AA';
+  }
+  update(){
+    this.x += this.vx;
+    this.y += this.vy;
+    if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+for(let i=0;i<120;i++) particles.push(new Particle());
+
+function drawConnections(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = '#00D4AA';
+        ctx.globalAlpha = (1-dist/100)*.12;
+        ctx.lineWidth = .5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw()});
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ── SCROLL REVEAL ────────────────────────────────────────────
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // animate skill bars
+      e.target.querySelectorAll('.skill-bar').forEach(bar=>{
+        setTimeout(()=>{bar.style.width = bar.dataset.w+'%'},200);
+      });
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── FORM HANDLER ─────────────────────────────────────────────
+function handleForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#00D4AA';
+  setTimeout(()=>{
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+    e.target.reset();
+  },3000);
+  const data = new FormData(e.target);
+  const subject = encodeURIComponent('Portfolio Contact: '+(data.get('Subject / Role')||'General Enquiry'));
+  const body = encodeURIComponent(data.get('Message')||'');
+  window.open(`mailto:sulaimanabdul694@gmail.com?subject=${subject}&body=${body}`,'_blank');
+}
+
+// ── STICKY NAV HIGHLIGHT ─────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY >= s.offsetTop-100) current=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.style.color = a.getAttribute('href')==='#'+current ? 'var(--teal)' : '';
+  });
+});
+</script>
+</body>
+</html>
